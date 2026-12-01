@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مساعد الموظف الجديد</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/chat.js" defer></script>
+</head>
+<body>
+  <header><div class="bar"><span class="mark" aria-hidden="true">▤</span><strong>دليل الموظف</strong><span class="badge">شركة تجريبية</span></div></header>
+  <main>
+    <section class="intro">
+      <h1>مساعد الموظف الجديد</h1>
+      <p>اسأل عن الدوام والإجازات وجهات التواصل في الشركة.</p>
+    </section>
+    <section class="chat" aria-label="المحادثة">
+      <div class="messages" id="messages" role="log" aria-live="polite"></div>
+      <div class="examples" id="examples">
+        <button type="button" data-question="What are the working days and hours? Search for working hours and workweek schedule.">أيام وساعات الدوام</button>
+        <button type="button" data-question="I completed 4 months and used 3 days of annual leave. How many days do I have left, and who should I contact about leave?">رصيد الإجازة وجهة التواصل</button>
+        <button type="button" data-question="Does the company offer a transportation allowance?">بدل المواصلات</button>
+      </div>
+      <p id="status" role="status" hidden></p>
+      <form>
+        <input id="question" aria-label="سؤالك" dir="auto" placeholder="اكتب سؤالك عن دليل الموظف" required>
+        <button class="send" type="submit">إرسال</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
