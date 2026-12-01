@@ -99,6 +99,65 @@ def get_deadline(name):
 
 
 # ---------------------------------------------------------------- the registry
+def calculate_leave_balance(completed_months, used_days):
+    if completed_months < 0 or used_days < 0:
+        return "Months and used days must be zero or greater."
+
+    earned_days = completed_months * 2
+    return {
+        "earned_days": earned_days,
+        "used_days": used_days,
+        "remaining_days": earned_days - used_days,
+    }
+
+
+def find_hr_contact(topic):
+    contacts = {
+        "leave": "People Operations",
+        "schedule": "Direct manager",
+        "payroll": "Payroll",
+    }
+    return contacts.get(
+        topic.strip().lower(),
+        "The handbook does not list a contact for this topic.",
+    )
+
+
+
+def describe_registry(registry):
+    """Describe any registry with the standard tool metadata shape."""
+    lines = []
+    for name, tool in registry.items():
+        args = ", ".join(f"{arg}: {kind.__name__}" for arg, kind in tool["args"].items())
+        lines.append(f"- {name}({args}): {tool['description']}")
+    return "\n".join(lines)
+
+
+def calculate_leave_balance(completed_months, used_days):
+    """Calculate leave balance using the demo company policy."""
+    if completed_months < 0 or used_days < 0:
+        return "Months and used days must be zero or greater."
+
+    earned_days = completed_months * 2
+    return {
+        "earned_days": earned_days,
+        "used_days": used_days,
+        "remaining_days": earned_days - used_days,
+    }
+
+
+def find_hr_contact(topic):
+    """Find the team responsible for an employee's question."""
+    contacts = {
+        "leave": "People Operations",
+        "schedule": "Direct manager",
+        "payroll": "Payroll",
+    }
+    return contacts.get(
+        topic.strip().lower(),
+        "The handbook does not list a contact for this topic.",
+    )
+
 TOOLS = {
     "search_docs": {
         "function": search_docs,
@@ -115,17 +174,17 @@ TOOLS = {
         "description": "Look up the date of a named deadline or event, and how many days are left.",
         "args": {"name": str},
     },
+    "calculate_leave_balance": {
+        "function": calculate_leave_balance,
+        "description": "Calculate the remaining annual leave balance in days.",
+        "args": {"completed_months": int, "used_days": int},
+    },
+    "find_hr_contact": {
+        "function": find_hr_contact,
+        "description": "Find who to contact. Use leave, schedule, or payroll as the topic.",
+        "args": {"topic": str},
+    },
 }
-
-
-def describe_registry(registry):
-    """Describe any registry with the standard tool metadata shape."""
-    lines = []
-    for name, tool in registry.items():
-        args = ", ".join(f"{arg}: {kind.__name__}" for arg, kind in tool["args"].items())
-        lines.append(f"- {name}({args}): {tool['description']}")
-    return "\n".join(lines)
-
 
 def describe_tools():
     """Describe the Q&A agent's tools for its system prompt."""

@@ -139,7 +139,7 @@ def run_agent(question, history=None):
         return None
 
     def execute_tool(action):
-        # TODO 7: run the validated tool and return its output to the shared loop.
+        return tools.run_tool(action)
         raise NotImplementedError("TODO 7: run the validated tool and return its output")
 
     result = run_conversation(
@@ -167,3 +167,11 @@ def run_agent(question, history=None):
         known_ids = set()
     result["sources"] = answer.cited_sources(result["answer"], known_ids)
     return result
+if __name__ == "__main__":
+    import sys
+
+    if len(sys.argv) < 2:
+        raise SystemExit('Usage: python agent.py "your question"')
+
+    result = run_agent(" ".join(sys.argv[1:]))
+    print(result["answer"])

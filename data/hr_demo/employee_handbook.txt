@@ -1,0 +1,13 @@
+Demo Company Employee Handbook
+
+1. Working Hours
+The workweek is Sunday through Thursday, from 9:00 AM to 5:00 PM.
+
+2. Annual Leave
+Employees earn 2 days of annual leave per completed month.
+Remaining balance = (completed months × 2) − leave days already used.
+
+3. Who to Contact
+For leave balances and requests, contact People Operations.
+For schedules and shift changes, contact your direct manager.
+For salary and payslip questions, contact Payroll.
