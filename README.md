@@ -244,3 +244,4 @@ Without `chromadb`, `rag.py` falls back to plain numpy search (same results).
 `docs/llm_options.md` (T1) · `docs/llm_decision.md` (T2) · `docs/prework.md` · `docs/known_errors.md` · `docs/handover/`
 
 Documents: public pages of King Fahd University of Petroleum & Minerals (KFUPM); the source of every file is listed in `data/README.md`.
+# employee-handbook-assistant
